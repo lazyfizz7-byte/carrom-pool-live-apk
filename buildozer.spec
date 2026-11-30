@@ -6,8 +6,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 source.include_patterns = board_detector.py,shot_calculator.py,live_overlay.py,sample*.png
 version = 2.0
-version.regex = __version__ = ['"]([^'"]*)['"]
-version.filename = %(source.dir)s/main.py
+
 [buildozer]
 log_level = 2
 requirements = python3,kivy==2.3.0,numpy,pillow,plyer,pyjnius,opencv
