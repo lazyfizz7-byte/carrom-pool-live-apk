@@ -12,7 +12,7 @@ jobs:
         with: { python-version: '3.10' }
       - run: |
           sudo apt update
-          sudo apt install -y zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev libbz2-dev libltdl-dev ccache
+          sudo apt install -y zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev libbz2-dev libltdl-dev ccache python3-dev libpython3-dev libgl1-mesa-dev libgles2-mesa-dev
           pip install buildozer==1.5.0 cython==0.29.33
       - uses: actions/cache@v4
         with:
