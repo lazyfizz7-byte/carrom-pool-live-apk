@@ -9,7 +9,7 @@ version = 2.0
 
 [buildozer]
 log_level = 2
-requirements = hostpython3,python3,kivy==2.3.0,numpy,pillow,plyer,pyjnius,opencv
+requirements = hostpython3==3.11.6,python3==3.11.6,kivy==2.3.0,numpy,pillow,plyer,pyjnius,opencv
 android.permissions = SYSTEM_ALERT_WINDOW,FOREGROUND_SERVICE,INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
 android.api = 33
 android.minapi = 21
