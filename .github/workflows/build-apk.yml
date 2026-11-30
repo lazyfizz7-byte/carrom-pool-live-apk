@@ -17,7 +17,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .buildozer
-          key: ${{ hashFiles('buildozer.spec') }}
+          key: ${{ hashFiles('buildozer.spec') }}-v3
+      - run: rm -rf .buildozer
       - run: |
           yes | buildozer -v android debug || true
           mkdir -p ~/.android && touch ~/.android/repositories.cfg
