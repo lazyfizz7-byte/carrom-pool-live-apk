@@ -12,13 +12,18 @@ jobs:
         with: { python-version: '3.10' }
       - run: |
           sudo apt update
-          sudo apt install -y zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev libbz2-dev libltdl-dev ccache
+          sudo apt install -y zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev libbz2-dev libltdl-dev ccache
           pip install buildozer==1.5.0 cython==0.29.33
       - uses: actions/cache@v4
         with:
           path: .buildozer
           key: ${{ hashFiles('buildozer.spec') }}
-      - run: buildozer -v android debug
+      - run: |
+          yes | buildozer -v android debug || true
+          mkdir -p ~/.android && touch ~/.android/repositories.cfg
+          $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          yes | $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" || true
+          buildozer -v android debug
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: carrom-live-apk, path: bin/*.apk }
